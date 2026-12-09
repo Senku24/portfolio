@@ -1,0 +1,7 @@
+.npm-cache
+handoff
+.claude
+.next
+node_modules
+*.tsbuildinfo
+.env*
