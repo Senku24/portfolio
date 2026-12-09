@@ -15,7 +15,8 @@ export function ProjectStack({ children }: { children: ReactNode }) {
     const root = ref.current;
     if (!root) return;
     plates.current = Array.from(root.querySelectorAll<HTMLElement>("[data-plate]"));
-    const phone = window.matchMedia("(max-width: 760px)");
+    // Below 961px the cards stack as a single column and stop pinning (see .plate in components.css).
+    const phone = window.matchMedia("(max-width: 960px)");
     active.current = !prefersReducedMotion();
     if (!active.current) return;
     const vh = window.innerHeight;
@@ -30,7 +31,7 @@ export function ProjectStack({ children }: { children: ReactNode }) {
   useRafScroll((vh) => {
     if (!active.current) return;
     const list = plates.current;
-    const phone = vh < 1600 && window.innerWidth <= 760;
+    const phone = vh < 1600 && window.innerWidth <= 960;
     for (let i = 0; i < list.length; i++) {
       const el = list[i];
       const r = el.getBoundingClientRect();

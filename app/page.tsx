@@ -44,7 +44,7 @@ export default function Home() {
               {projects.map((p, i) => <ProjectCard key={p.slug} project={p} index={i} />)}
             </ProjectStack>
           </section>
-          <section id="builds" style={{ paddingTop: 100 }} aria-labelledby="builds-title">
+          <section id="builds" style={{ paddingTop: 72 }} aria-labelledby="builds-title">
             <SectionHeading
               n="02"
               title="More builds"
