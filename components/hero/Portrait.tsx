@@ -45,10 +45,6 @@ export function Portrait() {
         <Image className="pt-f" src="/portrait/portrait-px.png" alt="" width={600} height={600} unoptimized loading="eager" />
         <Image className="pt-s" src="/portrait/portrait.jpg" alt="" width={600} height={600} unoptimized fetchPriority="low" />
       </div>
-      <span className="pt-tag page-in">
-        <strong>Open to roles</strong>
-        <span><i className="sq7" style={{ boxShadow: "inset 0 0 0 1px rgba(14,14,13,.2)" }} />Engineering and collaborations</span>
-      </span>
     </div>
   );
 }

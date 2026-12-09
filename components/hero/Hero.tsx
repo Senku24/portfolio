@@ -24,8 +24,10 @@ export function Hero() {
         <div className="hero-actions page-in" style={{ animationDelay: ".3s" }}>
           <div className="hero-cta">
             <SplitButton href="#work" variant="lime">See the work</SplitButton>
-            <a href={site.github} className="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="GitHub, opens in a new tab"><GitHubIcon /></a>
-            <a href={site.linkedin} className="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn, opens in a new tab"><LinkedInIcon /></a>
+            <span className="hero-social">
+              <a href={site.github} className="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="GitHub, opens in a new tab"><GitHubIcon size={24} /></a>
+              <a href={site.linkedin} className="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn, opens in a new tab"><LinkedInIcon size={24} /></a>
+            </span>
           </div>
           <a href={site.resume} className="ul dl-link" download="Nixon-Paul-Resume.pdf">
             Resume, PDF
