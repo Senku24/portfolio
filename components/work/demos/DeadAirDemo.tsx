@@ -99,8 +99,10 @@ export function DeadAirDemo() {
         <div className="da-stage">
           <div className="da-id">
             <span className="da-loc">{s.location}</span>
-            <span className="da-name">{s.name}</span>
-            <span className="da-role">{s.role}</span>
+            <span className="da-nameline">
+              <span className="da-name">{s.name}</span>
+              <span className="da-role">{s.role}</span>
+            </span>
           </div>
           <div className="da-agent" aria-label="Agent state">
             <span><i aria-hidden="true" />Own sandbox</span>
@@ -160,7 +162,6 @@ export function DeadAirDemo() {
           </ul>
         </div>
       </div>
-      <p className="da-note">Switch suspects and each keeps its own memory. Clues unlock by server rules, never by the model. Lines from Case 001.</p>
     </div>
   );
 }

@@ -1,22 +1,32 @@
 import { site } from "@/content/site";
 import { SplitButton } from "@/components/ui/SplitButton";
-import { DownloadIcon } from "@/components/ui/Icons";
+import { DownloadIcon, GitHubIcon, LinkedInIcon } from "@/components/ui/Icons";
 import { Portrait } from "./Portrait";
+
+const focus = ["Full-stack developer", "AI builder", "SaaS"];
 
 export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <Portrait />
       <div className="hero-copy">
+        <p className="hero-eyebrow page-in"><i aria-hidden="true" />{site.location}</p>
         <h1 className="hero-h1" id="hero-title">
-          <span className="grey page-in">Interfaces, APIs, data, deploys.</span>
-          <span className="page-in" style={{ animationDelay: ".12s" }}>I build all of it<span className="hero-sq" aria-hidden="true" /></span>
+          <span className="hero-name page-in" style={{ animationDelay: ".06s" }}>{site.name}<span className="hero-sq" aria-hidden="true" /></span>
+          <span className="hero-role page-in" style={{ animationDelay: ".12s" }}>{site.role}</span>
         </h1>
-        <p className="lede page-in" style={{ animationDelay: ".22s" }}>
-          I&apos;m Nixon, a software engineer in Gurugram. I take products from the first schema to the last deploy, and lately that means <strong>AI tools that show their sources</strong>.
+        <ul className="hero-tags page-in" style={{ animationDelay: ".18s" }} aria-label="Focus">
+          {focus.map((f) => <li key={f}>{f}</li>)}
+        </ul>
+        <p className="lede page-in" style={{ animationDelay: ".24s" }}>
+          Building full-stack products, AI-powered tools, and SaaS systems that <strong>people actually use</strong>.
         </p>
         <div className="hero-actions page-in" style={{ animationDelay: ".3s" }}>
-          <SplitButton href="#work" variant="lime">See the work</SplitButton>
+          <div className="hero-cta">
+            <SplitButton href="#work" variant="lime">See the work</SplitButton>
+            <a href={site.github} className="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="GitHub, opens in a new tab"><GitHubIcon /></a>
+            <a href={site.linkedin} className="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn, opens in a new tab"><LinkedInIcon /></a>
+          </div>
           <a href={site.resume} className="ul dl-link" download="Nixon-Paul-Resume.pdf">
             Resume, PDF
             <DownloadIcon />
