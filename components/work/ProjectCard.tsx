@@ -3,7 +3,7 @@ import type { Project } from "@/content/projects";
 import { SplitButton } from "@/components/ui/SplitButton";
 import { Notch } from "@/components/ui/Notch";
 import { Grain } from "@/components/ui/Grain";
-import { StarIcon } from "@/components/ui/Icons";
+import { GitHubIcon, StarIcon } from "@/components/ui/Icons";
 import { DeadAirDemo } from "./demos/DeadAirDemo";
 import { CodexDemo } from "./demos/CodexDemo";
 import { DentalDemo } from "./demos/DentalDemo";
@@ -37,7 +37,12 @@ export function ProjectCard({ project: p, index }: { project: Project; index: nu
             {p.chips.map((c) => <span key={c}>{c}</span>)}
           </div>
           <div className="p-links">
-            {p.caseStudy ? (
+            {p.live ? (
+              <>
+                <SplitButton href={p.live} variant="lime" ariaLabel={`Visit the live ${p.title} site`}>Visit live site</SplitButton>
+                <a href={p.github} className="icon-btn icon-btn-dark" target="_blank" rel="noopener noreferrer" aria-label={`${p.title} on GitHub, opens in a new tab`}><GitHubIcon size={22} /></a>
+              </>
+            ) : p.caseStudy ? (
               <>
                 <SplitButton href={p.caseStudy} variant="ghost">Read the case study</SplitButton>
                 <a href={p.github} className="ul ul-dark" target="_blank" rel="noopener noreferrer">GitHub ↗<span className="sr-only-text"> (opens in a new tab)</span></a>

@@ -1,6 +1,6 @@
 export type Project = {
   slug: string; title: string; color: string; category: string; pitch: string; description: string;
-  chips: string[]; github: string; caseStudy?: string; notch: [fact: string, position: string];
+  chips: string[]; github: string; live?: string; caseStudy?: string; notch: [fact: string, position: string];
   demo: "deadair" | "codex" | "dental" | "polify" | "notchprompt" | "interview";
 };
 
@@ -33,6 +33,6 @@ export const projects: Project[] = [
   { slug: "interview", title: "GitHub AI Interview Practice", color: "#33302A", category: "Realtime AI",
     pitch: "You built it. Can you explain it?",
     description: "A live voice interviewer turns your GitHub projects into technical questions. Talk through a design decision, then replay the reasoning on paper with a transcript and targeted feedback.",
-    chips: ["Realtime AI", "WebRTC", "TypeScript"], github: "https://github.com/Senku24/mercor-AI_interviewer",
+    chips: ["Realtime AI", "WebRTC", "TypeScript"], github: "https://github.com/Senku24/mercor-AI_interviewer", live: "https://mercor.paulnixon.in/",
     notch: ["Short-lived Realtime tokens", "6 of 6"], demo: "interview" },
 ];
