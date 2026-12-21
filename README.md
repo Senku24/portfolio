@@ -4,6 +4,8 @@ Portfolio for Nixon Paul, software engineer in Gurugram. A one-page site plus a 
 
 **Live site:** [paulnixon.in](https://www.paulnixon.in)
 
+**CodexIQ, live:** [codexiq.paulnixon.in](https://codexiq.paulnixon.in/)
+
 ![paulnixon.in hero](docs/screenshots/hero.webp)
 
 ## About
@@ -16,7 +18,7 @@ This is the source of [paulnixon.in](https://www.paulnixon.in), the personal sit
 - **More builds:** a scrolling strip of smaller projects, each linking to its repository.
 - **Experience:** roles, education and certification.
 - **Toolkit:** tools grouped by area, each showing the projects it was used in.
-- **CodexIQ case study** at `/work/codexiq`.
+- **CodexIQ case study** at `/work/codexiq`, with a link to the deployed app at [codexiq.paulnixon.in](https://codexiq.paulnixon.in/).
 - **Navigation** that docks into a centered pill on scroll, plus a drop-down menu on small screens.
 - Respects reduced-motion settings (`lib/useReducedMotion.ts`).
 - Every route is static, with a generated Open Graph image (`app/opengraph-image.tsx`) and structured data for search engines.
