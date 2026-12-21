@@ -37,16 +37,12 @@ export function ProjectCard({ project: p, index }: { project: Project; index: nu
             {p.chips.map((c) => <span key={c}>{c}</span>)}
           </div>
           <div className="p-links">
+            {p.live && <SplitButton href={p.live} variant="lime" ariaLabel={`Visit the live ${p.title} site`}>Visit live site</SplitButton>}
+            {p.caseStudy && <SplitButton href={p.caseStudy} variant="ghost">Read the case study</SplitButton>}
             {p.live ? (
-              <>
-                <SplitButton href={p.live} variant="lime" ariaLabel={`Visit the live ${p.title} site`}>Visit live site</SplitButton>
-                <a href={p.github} className="icon-btn icon-btn-dark" target="_blank" rel="noopener noreferrer" aria-label={`${p.title} on GitHub, opens in a new tab`}><GitHubIcon size={22} /></a>
-              </>
+              <a href={p.github} className="icon-btn icon-btn-dark" target="_blank" rel="noopener noreferrer" aria-label={`${p.title} on GitHub, opens in a new tab`}><GitHubIcon size={22} /></a>
             ) : p.caseStudy ? (
-              <>
-                <SplitButton href={p.caseStudy} variant="ghost">Read the case study</SplitButton>
-                <a href={p.github} className="ul ul-dark" target="_blank" rel="noopener noreferrer">GitHub ↗<span className="sr-only-text"> (opens in a new tab)</span></a>
-              </>
+              <a href={p.github} className="ul ul-dark" target="_blank" rel="noopener noreferrer">GitHub ↗<span className="sr-only-text"> (opens in a new tab)</span></a>
             ) : (
               <SplitButton href={p.github} variant="ghost" ariaLabel={`View ${p.title} on GitHub`}>View on GitHub</SplitButton>
             )}

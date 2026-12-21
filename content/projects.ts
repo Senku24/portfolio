@@ -14,7 +14,7 @@ export const projects: Project[] = [
     pitch: "“Where does this request go?”",
     description: "Give CodexIQ a GitHub repo and ask a question. Follow an endpoint through its dependencies, then jump straight to the lines behind the answer.",
     chips: ["Code intelligence", "TypeScript", "pgvector"], github: "https://github.com/Senku24/codexIQ",
-    caseStudy: "/work/codexiq", notch: ["2 stars", "2 of 6"], demo: "codex" },
+    live: "https://codexiq.paulnixon.in/", caseStudy: "/work/codexiq", notch: ["2 stars", "2 of 6"], demo: "codex" },
   { slug: "dentalos", title: "DentalOS", color: "#1F3A2E", category: "AI-native clinic platform",
     pitch: "The whole clinic, one AI system.",
     description: "Practice management, patient CRM and a patient portal in one multi-tenant platform. It runs every step from first enquiry to treatment to aftercare, plus the clinic’s own operations, with AI built into each workflow.",

@@ -5,6 +5,7 @@ export const codexiqCase = {
     { k: "Role", v: "Solo, design to deploy" },
     { k: "Stack", v: "Next.js, TypeScript, Postgres, Prisma" },
     { k: "When", v: "2026" },
+    { k: "Live", v: "codexiq.paulnixon.in", href: "https://codexiq.paulnixon.in/" },
     { k: "Links", v: "Source", href: "https://github.com/Senku24/codexIQ" },
   ] as { k: string; v: string; href?: string }[],
   problem: [
