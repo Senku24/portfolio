@@ -24,12 +24,6 @@ export const UpRightIcon = ({ size = 13, className }: P) => (
   </svg>
 );
 
-export const StarIcon = ({ size = 13 }: P) => (
-  <svg width={size} height={size} viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-    <path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.1l-3.9 2.2.9-4.3-3.3-3 4.4-.5z" />
-  </svg>
-);
-
 // Outline brand marks (Feather icon shapes, MIT).
 export const GitHubIcon = ({ size = 20, className }: P) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>

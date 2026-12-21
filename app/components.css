@@ -274,6 +274,50 @@
 .code-line.hl { background: rgba(200,240,60,.14); }
 .code-line .ln { color: #5D5C57; width: 18px; text-align: right; flex: 0 0 auto; }
 .code-line .lt { white-space: pre; }
+.demo.cq { display: flex; flex-direction: column; background: #0A0B09; color: #EEF1EA; border: 1px solid #2A2C27; }
+@media (min-width: 961px) { .demo.cq { max-height: 100%; } }
+.cq-head { flex: none; height: 42px; display: flex; align-items: center; gap: 10px; padding: 0 16px; background: #0F110D; border-bottom: 1px solid #20231D; }
+.cq-brand { font-size: 15px; font-weight: 650; letter-spacing: -.01em; }
+.cq-brand b { color: #59C837; font-weight: inherit; }
+.cq-url { margin-left: auto; font: 500 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #9AA290; border: 1px solid #2A2D27; border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+.cq-body { flex: 1 1 auto; min-height: 0; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.cq-legend { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 11px; color: #C5CBBC; }
+.cq-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.cq-legend i { width: 7px; height: 7px; border-radius: 50%; }
+.cq-legend .cq-tag { margin-left: auto; color: #9AA290; }
+.cq-box { flex: none; background: #13160F; border: 1px solid #252820; border-radius: 14px; padding: 10px; }
+.cq-scroll { overflow-x: auto; overflow-y: hidden; }
+.cq-graph { position: relative; width: 100%; min-width: 470px; height: 144px; }
+.cq-graph svg { position: absolute; left: 0; top: 0; pointer-events: none; }
+.cq-edge { vector-effect: non-scaling-stroke; }
+.cq-edge { fill: none; stroke: #464C3D; stroke-width: 1; transition: opacity .15s, stroke .15s; }
+.cq-edge.hot { stroke: #59C837; stroke-width: 1.6; }
+.cq-edge.dim { opacity: .18; }
+.cq-node { position: absolute; height: 28px; box-sizing: border-box; display: flex; align-items: center; margin: 0; padding: 0 8px; text-align: left; white-space: nowrap;
+  font: 500 9.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #EEF1EA; background: #171A13; border: 1px solid #2A2D27; border-left: 3px solid var(--lc); border-radius: 8px; cursor: pointer;
+  transition: opacity .15s, border-color .15s, background-color .15s; -webkit-tap-highlight-color: transparent; }
+.cq-node.on { border-color: rgba(89,200,55,.7); border-left-color: var(--lc); }
+.cq-node.cited { background: rgba(89,200,55,.14); }
+.cq-node.hot { border-color: #59C837; border-left-color: var(--lc); background: rgba(89,200,55,.18); }
+.cq-node.dim { opacity: .35; }
+.cq-node:focus-visible { outline: 2px solid #59C837; outline-offset: 2px; }
+.cq-cap { margin: 8px 0 0; font-size: 12px; line-height: 1.4; color: #9AA290; min-height: 17px; }
+.cq-chips { flex: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.cq-chip { font: inherit; font-size: 12px; font-weight: 560; min-height: 34px; padding: 0 12px; border-radius: 999px; background: transparent; color: #EEF1EA; border: 1px solid #3A3F34; cursor: pointer;
+  transition: background-color .2s, border-color .2s, color .2s, transform .16s var(--ease-out); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.cq-chip:active { transform: scale(.97); }
+.cq-chip[aria-pressed="true"] { background: #59C837; border-color: #59C837; color: #0C1C08; }
+@media (hover: hover) { .cq-chip:hover { border-color: #59C837; } }
+.cq-chip:focus-visible, .cq-answer:focus-visible { outline: 2px solid #59C837; outline-offset: 2px; }
+@media (max-width: 760px) { .cq-chip { min-height: 44px; } }
+.cq-answer { flex: 1 1 auto; min-height: 180px; overflow-y: auto; border-radius: 10px; }
+@media (min-width: 961px) and (max-height: 760px) { .cq-legend { display: none; } .cq-answer { min-height: 0; } }
+.cq-hint { margin: 0; font-size: 14px; line-height: 1.5; color: #9AA290; }
+.cq .answer p { font-size: 14px; color: #EEF1EA; }
+.cq .code { background: #050605; border: 1px solid #1E211B; }
+.cq .code-head { background: #121410; color: #9AA290; }
+.cq .code-line.hl { background: rgba(89,200,55,.16); }
+.cq .code-line .ln { color: #7C8372; }
 
 /* DentalOS */
 

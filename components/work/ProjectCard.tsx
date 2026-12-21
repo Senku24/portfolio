@@ -3,7 +3,7 @@ import type { Project } from "@/content/projects";
 import { SplitButton } from "@/components/ui/SplitButton";
 import { Notch } from "@/components/ui/Notch";
 import { Grain } from "@/components/ui/Grain";
-import { GitHubIcon, StarIcon } from "@/components/ui/Icons";
+import { GitHubIcon } from "@/components/ui/Icons";
 import { DeadAirDemo } from "./demos/DeadAirDemo";
 import { CodexDemo } from "./demos/CodexDemo";
 import { DentalDemo } from "./demos/DentalDemo";
@@ -53,10 +53,7 @@ export function ProjectCard({ project: p, index }: { project: Project; index: nu
         </div>
       </div>
       <Notch>
-        <span style={p.demo === "codex" ? { display: "flex", alignItems: "center", gap: 5 } : undefined}>
-          {p.demo === "codex" && <StarIcon />}
-          {p.notch[0]}
-        </span>
+        <span>{p.notch[0]}</span>
         <span className="muted">{p.notch[1]}</span>
       </Notch>
     </article>

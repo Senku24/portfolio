@@ -50,16 +50,39 @@ export const daSuspects: DaSuspect[] = [
     present: { a: "You have a sequence of events. Whether you have the correct interpretation is another matter." } },
 ];
 
-export const codex = [
-  { q: "How does a run get queued?", a: "The API writes the job to Redis and returns an id. A worker pulls it, runs it in a sandbox and stores the result, so the request never waits on the code.",
-    file: "src/queue/worker.ts", lines: "L12–L19", highlight: 13,
-    code: [[12, 'const job = await queue.pop("runs")'], [13, "const out = await exec(job.lang, job.src)"], [14, "await db.run.update({ where: { id: job.id },"], [15, '  data: { status: "done", out } })']] },
-  { q: "Where are languages set up?", a: "Each language is one entry with its image, file name and run command. Adding one means adding an entry; nothing else changes.",
-    file: "src/sandbox/langs.ts", lines: "L3–L9", highlight: 4,
-    code: [[3, "export const langs = {"], [4, '  python: { image: "py:3.12", run: "python main.py" },'], [5, '  node:   { image: "node:22",  run: "node main.js" },'], [6, "}"]] },
-  { q: "What talks to the database?", a: "Only two places: the API creates runs, and the worker updates them. The web client never touches the database directly.",
-    file: "src/api/run.ts", lines: "L21–L26", highlight: 21,
-    code: [[21, "const run = await db.run.create({"], [22, '  data: { lang, src, status: "queued" }'], [23, "})"], [24, 'await queue.push("runs", run)']] },
+/* CodexIQ: a sample repository's import graph and three cited answers. Sample data. */
+export type CqLayer = "UI" | "HTTP and routes" | "Core logic" | "Data";
+export const cqLayers: { name: CqLayer; color: string }[] = [
+  { name: "UI", color: "#B794F6" }, { name: "HTTP and routes", color: "#7AA2FF" },
+  { name: "Core logic", color: "#4FD1B8" }, { name: "Data", color: "#E8C27A" },
+];
+export const cqNodes: { id: string; name: string; layer: CqLayer; col: number; y: number }[] = [
+  { id: "page", name: "app/page.tsx", layer: "UI", col: 0, y: 4 },
+  { id: "panel", name: "ChatPanel.tsx", layer: "UI", col: 0, y: 58 },
+  { id: "view", name: "GraphView.tsx", layer: "UI", col: 0, y: 112 },
+  { id: "repos", name: "routes/repos.ts", layer: "HTTP and routes", col: 1, y: 31 },
+  { id: "chat", name: "routes/chat.ts", layer: "HTTP and routes", col: 1, y: 85 },
+  { id: "hybrid", name: "search/hybrid.ts", layer: "Core logic", col: 2, y: 4 },
+  { id: "rag", name: "chat/rag.ts", layer: "Core logic", col: 2, y: 58 },
+  { id: "parse", name: "indexer/parse.ts", layer: "Core logic", col: 2, y: 112 },
+  { id: "db", name: "lib/db.ts", layer: "Data", col: 3, y: 31 },
+  { id: "schema", name: "schema.prisma", layer: "Data", col: 3, y: 85 },
+];
+/** [importer, imported] */
+export const cqEdges: [string, string][] = [
+  ["page", "repos"], ["panel", "chat"], ["view", "repos"], ["repos", "hybrid"], ["repos", "parse"],
+  ["chat", "rag"], ["rag", "hybrid"], ["hybrid", "db"], ["rag", "db"], ["parse", "db"], ["db", "schema"],
+];
+export const cqQuestions = [
+  { q: "How does chat get context?", a: "chat/rag.ts asks search/hybrid.ts for the closest chunks of code and sends only those to the model, so every answer stays tied to the repo.",
+    file: "chat/rag.ts", lines: "L14–L16", highlight: 14, cites: ["rag", "hybrid"],
+    code: [[14, "const hits = await hybridSearch(repoId, question)"], [15, "const ctx = hits.slice(0, 6).map(toExcerpt)"], [16, "return answer(question, ctx)"]] },
+  { q: "What writes data?", a: "Only the indexer, once per import. It parses each file, then saves the symbols and imports through lib/db.ts.",
+    file: "indexer/parse.ts", lines: "L31–L33", highlight: 32, cites: ["parse", "db"],
+    code: [[31, "const parsed = parseFile(file.source)"], [32, "await db.symbol.createMany({ data: parsed.symbols })"], [33, "await db.edge.createMany({ data: parsed.imports })"]] },
+  { q: "Who imports lib/db.ts?", a: "Three files import it: search/hybrid.ts, chat/rag.ts and indexer/parse.ts. It is the most imported file in this repo, so a change here reaches the most code.",
+    file: "lib/db.ts", lines: "L1–L2", highlight: 2, cites: ["db", "hybrid", "rag", "parse"],
+    code: [[1, 'import { PrismaClient } from "@prisma/client"'], [2, "export const db = new PrismaClient()"]] },
 ] as const;
 
 /* DentalOS: one sample patient followed through the clinic. Sample data. */
